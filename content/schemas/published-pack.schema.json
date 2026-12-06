@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/published-free-pack-v1.json",
+  "title": "Published free content pack v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "packId",
+    "title",
+    "commission",
+    "accessTier",
+    "version",
+    "questions"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "packId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "title": {
+      "$ref": "#/$defs/bilingual"
+    },
+    "commission": {
+      "enum": [
+        "ukpsc",
+        "uksssc",
+        "special"
+      ]
+    },
+    "accessTier": {
+      "const": "free"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/question"
+      }
+    }
+  },
+  "$defs": {
+    "bilingual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hi",
+        "en"
+      ],
+      "properties": {
+        "hi": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        }
+      }
+    },
+    "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,31}$"
+        },
+        "text": {
+          "$ref": "#/$defs/bilingual"
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "uuid",
+        "subjectId",
+        "topicId",
+        "commission",
+        "examTag",
+        "qType",
+        "accessTier",
+        "difficulty",
+        "source",
+        "sourceVerifiedAt",
+        "stem",
+        "options",
+        "correctOptionId",
+        "explanation",
+        "mediaHash",
+        "updatedAt",
+        "contentHash"
+      ],
+      "properties": {
+        "uuid": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,127}$"
+        },
+        "subjectId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,63}$"
+        },
+        "topicId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,63}$"
+        },
+        "commission": {
+          "enum": [
+            "ukpsc",
+            "uksssc",
+            "special"
+          ]
+        },
+        "examTag": {
+          "$ref": "#/$defs/bilingual"
+        },
+        "qType": {
+          "enum": [
+            "direct",
+            "not_correct",
+            "statement",
+            "match",
+            "assertion_reason",
+            "arrangement"
+          ]
+        },
+        "accessTier": {
+          "const": "free"
+        },
+        "difficulty": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "sourceVerifiedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "stem": {
+          "$ref": "#/$defs/bilingual"
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/option"
+          }
+        },
+        "correctOptionId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,31}$"
+        },
+        "explanation": {
+          "$ref": "#/$defs/bilingual"
+        },
+        "mediaHash": {
+          "type": "null"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "contentHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

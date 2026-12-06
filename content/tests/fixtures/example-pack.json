@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "packId": "example_test_only",
+  "title": {"hi": "केवल परीक्षण", "en": "Test fixture only"},
+  "commission": "special",
+  "accessTier": "free",
+  "version": 1,
+  "questions": [
+    {
+      "uuid": "fixture-question-001",
+      "subjectId": "fixture_subject",
+      "topicId": "fixture_topic",
+      "commission": "special",
+      "examTag": {"hi": "परीक्षण सामग्री", "en": "Test material"},
+      "qType": "direct",
+      "accessTier": "free",
+      "difficulty": 1,
+      "source": "Synthetic fixture; not exam content",
+      "sourceVerifiedAt": "2026-01-01",
+      "stem": {"hi": "इस परीक्षण में कौन सा विकल्प चुनें?", "en": "Which option is the test answer?"},
+      "options": [
+        {"id": "a", "text": {"hi": "पहला विकल्प", "en": "First option"}},
+        {"id": "b", "text": {"hi": "दूसरा विकल्प", "en": "Second option"}}
+      ],
+      "correctOptionId": "a",
+      "explanation": {"hi": "यह केवल परीक्षण है।", "en": "This is only a test."},
+      "mediaHash": null,
+      "updatedAt": "2026-01-01"
+    }
+  ]
+}

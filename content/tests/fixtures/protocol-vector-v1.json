@@ -1,0 +1,9 @@
+{
+  "description": "Synthetic test vector only; never use this key in production.",
+  "privateSeedHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "publicKeyHex": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+  "keyId": "test-key",
+  "payloadBase64": "eyJyZWxlYXNlSWQiOiJ2MS4wLjAiLCJyZWxlYXNlU2VxdWVuY2UiOjEsInNjaGVtYVZlcnNpb24iOjEsInRpdGxlIjoi4KSq4KSw4KWA4KSV4KWN4KS34KSjIn0=",
+  "signatureBase64": "RXU7dac0BngoLJi7Ydo5kV6kRx6evsqWDbe3Cdd5CbksJ220Xt32fS+RRMkC42KvWdcdyBe2WvOaHkfwbBldAg==",
+  "exampleQuestionSha256": "810a6a4a77b4a6ca82a40df4851a5afea3e59d8b0461aea1f6c0e9841ada6373"
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/manifest-envelope-v1.json",
+  "title": "Signed free-content manifest envelope v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["envelopeVersion", "keyId", "payloadBase64", "signatureBase64"],
+  "properties": {
+    "envelopeVersion": {"type": "integer", "const": 1},
+    "keyId": {"type": "string", "pattern": "^[a-zA-Z0-9_-]{1,64}$"},
+    "payloadBase64": {"type": "string", "minLength": 1, "maxLength": 16777216},
+    "signatureBase64": {"type": "string", "minLength": 88, "maxLength": 88}
+  }
+}
